@@ -1,70 +1,77 @@
-# Getting Started with Create React App
+# Лабораторна робота №4 — React
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Тема:** односторінковий застосунок (SPA) «Бібліотека «Слово»» на React.
+Створено на основі лабораторної роботи №3 (Angular): збережено ті самі сутності,
+навігацію, стилізацію Bootstrap та локальне зберігання даних.
 
-## Available Scripts
+## Запуск
 
-In the project directory, you can run:
+```bash
+npm install
+npm start
+```
 
-### `npm start`
+Застосунок відкриється на <http://localhost:3000>.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Збірка для продакшену:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+npm run build
+```
 
-### `npm test`
+Тести:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm test
+```
 
-### `npm run build`
+## Що реалізовано
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Функціональні компоненти (`src/components`, `src/pages`).
+- State та props (`useState`, props у `BookCard`, `BookList`, `BookForm`).
+- Взаємодія користувача: додавання, редагування, видалення книг, пошук,
+  фільтрація, пагінація, обрані книги, форма замовлення.
+- Асинхронні запити через **axios**:
+  - `GET /books.json` — каталог книг (аналог `api/бекенд`);
+  - Open Library API — «Книга дня».
+- Кастомні Hooks (`useBooks`) та Context API (`FavoritesContext`, `AdminContext`).
+- Контрольовані форми з валідацією.
+- Режим адміністратора: захищені маршрути, керування каталогом і перегляд заявок.
+- Деплой через `Dockerfile` на Render.com (за інструкцією з PDF).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Режим адміністратора
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Відкрийте <http://localhost:3000/admin/login> (або натисніть «Адмін» у блоці «Розділи» внизу сторінки).
+2. Введіть демо-доступ: логін `admin`, пароль `admin123` (задається в `src/constants.js`).
+3. У панелі `/admin` доступні дві вкладки:
+   - **Каталог** — додавання, редагування та видалення книг;
+   - **Замовлення** — перегляд заявок зі сторінки `/order`, зміна статусу та видалення.
 
-### `npm run eject`
+Без входу маршрути `/admin`, `/books/new` і `/books/:id/edit` перенаправляють на сторінку
+логіну, а кнопки редагування/видалення приховані від звичайних відвідувачів.
+Сесія адміністратора зберігається в `sessionStorage`, заявки — у `localStorage` (`slovo-orders`).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Структура
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+src/
+├── App.js                  # кореневий компонент, маршрутизація
+├── components/             # Header, Footer, BookList, BookCard, BookForm,
+│                           # UpdateList, BookStats, BookOfDay, AdminRoute
+├── context/                # FavoritesContext, AdminContext
+├── hooks/                  # useBooks (стан + CRUD)
+├── pages/                  # Home, Day, Books, BookDetails, BookFormPage,
+│                           # Favorites, Order, Faq, Admin, AdminLogin
+└── services/               # booksApi.js, bookOfDayApi.js (axios), ordersApi.js
+public/books.json           # дані каталогу (джерело для GET-запиту)
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Відповідність критеріям оцінювання (10 балів)
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Критерій | Де реалізовано |
+| --- | --- |
+| Функціональні компоненти — 2 бали | `src/components`, `src/pages` |
+| State та props — 2 бали | `useBooks`, `FavoritesContext`, `BookCard`, `BookForm` |
+| Взаємодія користувача — 2 бали | форми, кнопки, фільтри, обрані книги, адмінка |
+| API / асинхронні запити — 2 бали | `services/booksApi.js`, `services/bookOfDayApi.js`, `ordersApi.js` |
+| Захист і пояснення структури — 2 бали | цей файл і коментарі в коді |
